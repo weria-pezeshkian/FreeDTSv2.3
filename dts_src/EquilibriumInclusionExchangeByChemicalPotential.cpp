@@ -128,13 +128,13 @@ bool EquilibriumInclusionExchangeByChemicalPotential::TryForOneInclusion(inclusi
     }
     
     double diff_energy = new_energy - old_energy - chem ;
-    double pre_factor = n1/(m_N - n1 + 1);
+    double pre_factor = 1 ; // n1/(m_N - n1 + 1);
     double U = (*m_Beta) * diff_energy - (*m_DBeta);
     //---> accept or reject the move
     if(pre_factor * exp(-U) > thermal ) {
         
         // move is accepted
-        (m_pState->GetEnergyCalculator())->AddToTotalEnergy(diff_energy);
+        (m_pState->GetEnergyCalculator())->AddToTotalEnergy(new_energy - old_energy);
         if(p_inc->m_IncType == m_pIncType2){
             m_N1--;
             m_N2++;

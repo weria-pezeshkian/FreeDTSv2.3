@@ -67,7 +67,7 @@
 // Constants related to system configuration
 #define FFType 2  // Forcefield type
 #define Inclusion_Type_Number 10  // Number of inclusion types
-#define SoftWareVersion 2.0  // Software version
+#define SoftWareVersion 2.3  // Software version
 #define Precision 8  // Precision of writing in files 
 
 // Enabled/Disabled flags
